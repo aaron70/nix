@@ -26,7 +26,7 @@ with lib; {
       programs.pi.coding-agent = mkIf (user != null) {
         enable = true;
         package = inputs.pi.packages.${pkgs.stdenv.hostPlatform.system}.coding-agent-bun;
-        jail.enable = true;
+        jail.enable = false;
         jail.permissions = combinators:
           with combinators;
             [

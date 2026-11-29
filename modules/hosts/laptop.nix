@@ -11,7 +11,10 @@ with lib; {
       "nvidia"
       "configurations"
       "tailscale"
-      { ref = "ollama"; variant = "nvidia"; }
+      {
+        ref = "ollama";
+        variant = "nvidia";
+      }
     ];
     programs = [
       "discord"

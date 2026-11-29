@@ -37,7 +37,13 @@ with lib; {
 
       # The tailnet interface is intentionally NOT trusted: every tailnet peer could
       # otherwise reach every local port. Open services explicitly, e.g.:
-      #   networking.firewall.interfaces.tailscale0.allowedTCPPorts = [22];
+      networking.firewall.interfaces.tailscale0.allowedTCPPorts = [
+        # Development ports
+        8080 # Memento Backend
+        5000 
+        7000
+        5173 # Memento frontend
+      ];
     };
   };
 }

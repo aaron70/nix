@@ -7,6 +7,10 @@
       "configurations"
       "gaming"
       "tailscale"
+      {
+        ref = "ollama";
+        variant = "nvidia";
+      }
     ];
     programs = [];
     metadata = rec {

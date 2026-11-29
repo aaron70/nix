@@ -3,7 +3,7 @@
     nixos = {pkgs, ...}: {
       services.ollama = {
         enable = true;
-        package = pkgs.ollama-vulokan;
+        package = pkgs.ollama-vulkan;
       };
     };
 

@@ -5,6 +5,9 @@
         enable = true;
         package = pkgs.ollama-vulkan;
       };
+      networking.firewall.interfaces.tailscale0.allowedTCPPorts = [
+        11434 # Ollama local API
+      ];
     };
 
     variants = {
@@ -14,6 +17,9 @@
             enable = true;
             package = pkgs.ollama-cuda;
           };
+          networking.firewall.interfaces.tailscale0.allowedTCPPorts = [
+            11434 # Ollama local API
+          ];
         };
       };
     };

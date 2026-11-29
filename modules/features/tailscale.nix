@@ -40,7 +40,7 @@ with lib; {
       networking.firewall.interfaces.tailscale0.allowedTCPPorts = [
         # Development ports
         8080 # Memento Backend
-        5000 
+        5000
         7000
         5173 # Memento frontend
       ];

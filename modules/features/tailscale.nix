@@ -5,9 +5,11 @@ with lib; {
       host,
       user ? null,
       pkgs,
+      config,
       ...
     }: let
       mainUser = host.metadata.mainUser or null;
+      tailscaleInterface = config.services.tailscale.interfaceName;
     in {
       # Tailscale ships its zsh completion (_tailscale) in site-functions.
       anvil.shell.preferences.activationScripts = [
@@ -37,7 +39,7 @@ with lib; {
 
       # The tailnet interface is intentionally NOT trusted: every tailnet peer could
       # otherwise reach every local port. Open services explicitly, e.g.:
-      networking.firewall.interfaces.tailscale0.allowedTCPPorts = [
+      networking.firewall.interfaces.${tailscaleInterface}.allowedTCPPorts = [
         # Development ports
         8080 # Memento Backend
         5000

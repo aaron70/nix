@@ -123,6 +123,30 @@ SOPS_AGE_KEY_FILE=/path/to/key.txt sops -r -i modules/secrets/<name>.yaml
 
 If a machine can't decrypt (e.g. git user/email missing), its key likely isn't in `.sops.yaml` yet — see [Troubleshooting](#troubleshooting).
 
+### Secure boot
+
+To enable Secure Boot you can use the feature variant for the `boot.nix` module. It uses [lanzaboote](https://github.com/nix-community/lanzaboote) to sign the boot with custom keys making the boot menu trusted by the firmware.
+
+How to sign and enable secure boot:
+
+```sh
+# 1. Create the keys before rebuilding
+sudo sbctl create-keys
+
+# 2. Rebuild and verify that everything lanzaboote installed show as signed.
+sudo sbctl verify
+
+# 3. Enter setup mode, reboot into the BIOS and clear or reset the Secure Boot keys. Leave Secure Boot itself enable.
+
+# 4. Enroll keys and back them up
+sudo sbctl enroll-keys --microsoft # Keep the --microsoft flag if your setup is a dual boot with Windows
+sudo sbctl status
+sudo tar -C /var/lib -cz sbctl | age -p > sbctl-keys.tar.gz.age # Backup your keys
+
+# 5. Reboot and confirm Secure Boot is enabled
+bootcl status
+```
+
 ## Troubleshooting
 
 ### No git user and email
@@ -136,3 +160,10 @@ Open `pavucontrol` or `Bluetooth Manager` and change the audio profile. Currentl
 ### Setup the monitors position
 
 `wdisplays` is installed for setting up monitor positions. Set the positions within the application and then copy the values into `anvil.desktop.preferences.monitors` in the host's module (`modules/hosts/<host>.nix`).
+
+### Can't enroll sbctl keys for secure boot
+
+If sbctl enroll-keys fails with a firmware-immutable error on some laptops, add `--firmware-builtin`.
+```sh
+sudo sbctl enroll-keys --microsoft --firmware-builtin # Keep the --microsoft flag if your setup is a dual boot with Windows
+```

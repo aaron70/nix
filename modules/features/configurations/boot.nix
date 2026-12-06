@@ -1,43 +1,73 @@
-{lib, ...}:
+{
+  inputs,
+  lib,
+  ...
+}:
 with lib; {
-  anvil.features.boot = {
-    nixos = {
+  anvil.features.boot = let
+    common = {
       host,
       pkgs,
       config,
       ...
     }: {
-      config = {
-        assertions = [
-          {
-            assertion = (host.metadata.configurationLimit or null) != null;
-            message = "boot: host '${host.name or "?"}' must set `metadata.configurationLimit`.";
-          }
+      assertions = [
+        {
+          assertion = (host.metadata.configurationLimit or null) != null;
+          message = "boot: host '${host.name or "?"}' must set `metadata.configurationLimit`.";
+        }
+      ];
+
+      boot = {
+        # Quiet boot
+        consoleLogLevel = 0;
+
+        kernelParams = [
+          "quiet"
+          "loglevel=3"
+          "rd.systemd.show_status=false"
+          "rd.udev.log_level=3"
+          "udev.log_priority=3"
         ];
+        kernelModules = ["ddcci-backlight"];
+        kernelPackages = pkgs.linuxPackages_latest;
+        extraModulePackages = with config.boot.kernelPackages; [ddcci-driver];
 
-        boot = {
-          # Quiet boot
-          consoleLogLevel = 0;
+        plymouth.enable = true;
+      };
+    };
+  in {
+    nixos = {host, ...}: {
+      imports = [
+        common
+      ];
+      config = {
+        boot.loader.systemd-boot = {
+          enable = mkDefault true;
+          configurationLimit = mkDefault host.metadata.configurationLimit;
+        };
+        boot.loader.efi.canTouchEfiVariables = true;
+        boot.loader.timeout = 30;
+      };
+    };
 
-          kernelParams = [
-            "quiet"
-            "loglevel=3"
-            "rd.systemd.show_status=false"
-            "rd.udev.log_level=3"
-            "udev.log_priority=3"
-          ];
-          kernelModules = ["ddcci-backlight"];
-          kernelPackages = pkgs.linuxPackages_latest;
-          extraModulePackages = with config.boot.kernelPackages; [ddcci-driver];
+    variants = {
+      lanzaboote = {pkgs, ...}: { # Enables Secure boot, but you'll have to manage the keys
+        imports = [
+          inputs.lanzaboote.nixosModules.lanzaboote
+          common
+        ];
+        config = {
+          environment.systemPackages = [pkgs.sbctl];
 
-          loader.systemd-boot = {
-            enable = mkDefault true;
-            configurationLimit = mkDefault host.metadata.configurationLimit;
+          # lanzaboote replaces the systemd-boot module
+          boot.loader.systemd-boot.enable = lib.mkForce false;
+          boot.loader.efi.canTouchEfiVariables = true;
+
+          boot.lanzaboote = {
+            enable = true;
+            pkiBundle = "/var/lib/sbctl";
           };
-          loader.efi.canTouchEfiVariables = true;
-          loader.timeout = 30;
-
-          plymouth.enable = true;
         };
       };
     };

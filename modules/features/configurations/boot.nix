@@ -74,6 +74,12 @@ with lib; {
             boot.lanzaboote = {
               enable = true;
               pkiBundle = "/var/lib/sbctl";
+              autoGenerateKeys.enable = true;
+              autoEnrollKeys = {
+                enable = true;
+                # Automatically reboot to enroll the keys in the firmware
+                autoReboot = false;
+              };
             };
           };
         };

@@ -147,6 +147,8 @@ sudo tar -C /var/lib -cz sbctl | age -p > sbctl-keys.tar.gz.age # Backup your ke
 bootcl status
 ```
 
+With `autoGenerateKeys` and `autoEnrollKeys` enabled, you still need to rebuild once, the enter to BIOS and enable setup mode (by clearing or resetting the secure boot keys).
+
 ## Troubleshooting
 
 ### No git user and email

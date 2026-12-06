@@ -52,7 +52,8 @@ with lib; {
     };
 
     variants = {
-      lanzaboote = {pkgs, ...}: { # Enables Secure boot, but you'll have to manage the keys
+      lanzaboote = {pkgs, ...}: {
+        # Enables Secure boot, but you'll have to manage the keys
         imports = [
           inputs.lanzaboote.nixosModules.lanzaboote
           common

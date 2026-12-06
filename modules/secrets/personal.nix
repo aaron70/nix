@@ -20,6 +20,10 @@ with lib; {
           "email" = {owner = mkIfUser user user.name;};
           "password" = {owner = mkIfUser user user.name;};
           "api-key/ai/opencode-go/pi-agent" = {owner = mkIfUser user user.name;};
+          "nix-access-tokens" = {
+            owner = mkIfUser user user.name;
+            mode = "0400";
+          };
         };
       };
     };

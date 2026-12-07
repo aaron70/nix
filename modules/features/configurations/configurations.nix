@@ -7,11 +7,14 @@ with lib; {
   anvil.features.configurations = {
     features = [
       "bluetooth"
-      "boot"
       "gc"
       "powersave"
       "theme"
       "network"
+      {
+        ref = "boot";
+        variant = "lanzaboote";
+      }
     ];
     darwin = {
       host,

@@ -102,7 +102,11 @@
         "desktop-widget-0000000000000003",
         "desktop-widget-0000000000000004",
         "desktop-widget-0000000000000005",
-        "desktop-widget-0000000000000006"
+        "desktop-widget-0000000000000006",
+        "desktop-widget-0000000000000007",
+        "desktop-widget-0000000000000008",
+        "desktop-widget-0000000000000009",
+        "desktop-widget-000000000000000a"
     ]
 
         [desktop_widgets.grid]
@@ -174,6 +178,75 @@
             [desktop_widgets.widget.desktop-widget-0000000000000006.settings]
             album_art_background = true
             album_art_blur = 4
+            audio_visualizer = true
+            background = true
+            background_opacity = 0.0
+            hide_when_no_media = true
+            shadow = false
+
+        [desktop_widgets.widget.desktop-widget-0000000000000007]
+        box_height = 0.0
+        box_width = 0.0
+        cx = 960.0
+        cy = 252.25
+        output = "DP-4"
+        placement_height = 1080.0
+        placement_width = 1920.0
+        rotation = 0.0
+        type = "clock"
+
+            [desktop_widgets.widget.desktop-widget-0000000000000007.settings]
+            background = false
+            center_text = true
+            shadow = true
+
+        [desktop_widgets.widget.desktop-widget-0000000000000008]
+        box_height = 0.0
+        box_width = 0.0
+        cx = 1280.0
+        cy = 304.25
+        output = "HDMI-A-2"
+        placement_height = 1440.0
+        placement_width = 2560.0
+        rotation = 0.0
+        type = "clock"
+
+            [desktop_widgets.widget.desktop-widget-0000000000000008.settings]
+            background = false
+
+        [desktop_widgets.widget.desktop-widget-0000000000000009]
+        box_height = 128.0
+        box_width = 256.0
+        cx = 1280.0
+        cy = 432.0
+        output = "HDMI-A-2"
+        placement_height = 1440.0
+        placement_width = 2560.0
+        rotation = 0.0
+        type = "media_player"
+
+            [desktop_widgets.widget.desktop-widget-0000000000000009.settings]
+            album_art_background = true
+            album_art_blur = 0
+            audio_visualizer = true
+            background_opacity = 0.0
+            hide_when_no_media = true
+            shadow = false
+
+        [desktop_widgets.widget.desktop-widget-000000000000000a]
+        box_height = 112.0
+        box_width = 224.0
+        cx = 960.0
+        cy = 364.0
+        output = "DP-4"
+        placement_height = 1080.0
+        placement_width = 1920.0
+        rotation = 0.0
+        type = "media_player"
+
+            [desktop_widgets.widget.desktop-widget-000000000000000a.settings]
+            album_art_background = true
+            album_art_blur = 0
             audio_visualizer = true
             background = true
             background_opacity = 0.0
@@ -272,6 +345,8 @@
             show_keyboard_layout = true
             show_login_button = true
             show_media = true
+            show_media_controls = true
+            show_password_reveal = true
             show_session_buttons = true
             show_unlock_hint = true
             show_weather = true
@@ -299,6 +374,8 @@
             show_keyboard_layout = true
             show_login_button = true
             show_media = true
+            show_media_controls = true
+            show_password_reveal = true
             show_session_buttons = true
             show_unlock_hint = true
             show_weather = true
@@ -326,6 +403,8 @@
             show_keyboard_layout = true
             show_login_button = true
             show_media = true
+            show_media_controls = true
+            show_password_reveal = true
             show_session_buttons = true
             show_unlock_hint = true
             show_weather = true
@@ -353,6 +432,8 @@
             show_keyboard_layout = true
             show_login_button = true
             show_media = true
+            show_media_controls = true
+            show_password_reveal = true
             show_session_buttons = true
             show_unlock_hint = true
             show_weather = true
@@ -380,6 +461,8 @@
             show_keyboard_layout = true
             show_login_button = true
             show_media = true
+            show_media_controls = true
+            show_password_reveal = true
             show_session_buttons = true
             show_unlock_hint = true
             show_weather = true
@@ -407,6 +490,8 @@
             show_keyboard_layout = true
             show_login_button = true
             show_media = true
+            show_media_controls = true
+            show_password_reveal = true
             show_session_buttons = true
             show_unlock_hint = true
             show_weather = true
@@ -434,6 +519,8 @@
             show_keyboard_layout = true
             show_login_button = true
             show_media = true
+            show_media_controls = true
+            show_password_reveal = true
             show_session_buttons = true
             show_unlock_hint = true
             show_weather = true
@@ -461,6 +548,8 @@
             show_keyboard_layout = true
             show_login_button = true
             show_media = true
+            show_media_controls = true
+            show_password_reveal = true
             show_session_buttons = true
             show_unlock_hint = true
             show_weather = true
@@ -488,6 +577,8 @@
             show_keyboard_layout = true
             show_login_button = true
             show_media = true
+            show_media_controls = true
+            show_password_reveal = true
             show_session_buttons = true
             show_unlock_hint = true
             show_weather = true
@@ -616,6 +707,7 @@
     quality = "ultra"
     replay_enabled = true
     resolution = "original"
+    video_qp = 20
 
     [plugin_settings."yocraft/web-launcher"]
     icon_provider = "direct"
@@ -729,7 +821,7 @@
 
         [theme.templates]
         builtin_ids = [ "btop", "niri" ]
-        community_ids = [ "zen-browser", "steam" ]
+        community_ids = [ "pi-agent", "zen-browser", "steam" ]
 
     [wallpaper]
     directory = "${wallpapersPath}"
@@ -748,6 +840,12 @@
         [wallpaper.monitors.DP-1]
         path = "${wallpapersPath}/wallhaven.jpg"
 
+        [wallpaper.monitors.DP-2]
+        path = "${wallpapersPath}/wallhaven-m3lz2y.jpg"
+
+        [wallpaper.monitors.DP-4]
+        path = "${wallpapersPath}/wallhaven.jpg"
+
         [wallpaper.monitors.HDMI-A-1]
         path = "${wallpapersPath}/wallhaven.jpg"
 
@@ -756,6 +854,9 @@
 
         [wallpaper.monitors.eDP-1]
         path = "${wallpapersPath}/wallhaven.jpg"
+
+        [wallpaper.monitors.winit]
+        path = "${wallpapersPath}/clouds.jpg"
 
     [widget.brightness]
     show_label = false

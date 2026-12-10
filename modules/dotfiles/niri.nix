@@ -5,8 +5,14 @@ with lib; {
     appLauncher = getExe config.appLauncher;
     browser = getExe config.browser;
     desktopShell = getExe config.desktopShell;
-    primaryMonitor = if length config.monitorsNames > 0 then elemAt config.monitorsNames 0 else "DP-1";
-    secondMonitor = if length config.monitorsNames > 1 then elemAt config.monitorsNames 1 else "DP-2";
+    primaryMonitor =
+      if length config.monitorsNames > 0
+      then elemAt config.monitorsNames 0
+      else "DP-1";
+    secondMonitor =
+      if length config.monitorsNames > 1
+      then elemAt config.monitorsNames 1
+      else "DP-2";
     monitorConfigurations = concatStringsSep "\n\n" (mapAttrsToList
       (
         name: monitor: let

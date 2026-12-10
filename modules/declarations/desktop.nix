@@ -1,6 +1,10 @@
 {lib, ...}:
 with lib; {
-  flake.declarations.desktop = {pkgs, ...}: {
+  flake.declarations.desktop = {
+    pkgs,
+    config,
+    ...
+  }: {
     options = {
       modKey = mkOption {
         type = types.str;
@@ -49,6 +53,17 @@ with lib; {
         };
       };
 
+      monitorsNames = mkOption {
+        type = types.listOf types.str;
+        description = "Monitor names ordered by priority. Defaults to the enabled monitors, primary first.";
+        default = let
+          enabled = filterAttrs (_: m: m.enabled) config.monitors;
+          byPrimary = partition (name: enabled.${name}.primary) (attrNames enabled);
+        in
+          byPrimary.right ++ byPrimary.wrong;
+        defaultText = literalExpression "enabled monitor names, primary first";
+      };
+
       monitors = mkOption {
         type = types.attrsOf (types.submodule {
           options = {
@@ -66,7 +81,7 @@ with lib; {
             };
             refreshRate = mkOption {
               type = types.float;
-              default = 60;
+              default = 60.0;
             };
             x = mkOption {
               type = types.int;

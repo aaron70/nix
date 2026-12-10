@@ -20,8 +20,8 @@
     };
     nixos = {...}: {
       imports = [self.nixosModules."pc-hardware"];
-      anvil.desktop.preferences.monitors = rec {
-        DP-1 = {
+      anvil.desktop.preferences.monitors = {
+        DP-4 = {
           enabled = true;
           primary = true;
           x = 0;
@@ -30,10 +30,8 @@
           height = 1080;
           refreshRate = 143.981;
         };
-        DP-2 = DP-1;
-        DP-3 = DP-1;
 
-        HDMI-A-1 = rec {
+        DP-5 = rec {
           enabled = true;
           primary = false;
           x = -width;
@@ -42,7 +40,6 @@
           height = 1440;
           refreshRate = 74.932;
         };
-        HDMI-A-2 = HDMI-A-1;
       };
     };
   };

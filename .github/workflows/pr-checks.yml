@@ -19,6 +19,7 @@ jobs:
       nix-files: ${{ steps.filter.outputs.nix-files }}
     steps:
       - name: Check PR title
+        if: github.event_name == 'pull_request'
         uses: amannn/action-semantic-pull-request@v6
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -42,6 +43,7 @@ jobs:
               - 'anvil/**'
               - '**.nix'
               - 'flake.lock'
+              - '.github/workflows/pr-checks.yml'
 
   build:
     name: Build (${{ matrix.system }})
@@ -69,7 +71,30 @@ jobs:
         continue-on-error: true
 
       - name: Build checks
-        run: nix flake check -L --keep-going
+        shell: bash
+        run: |
+          nix flake check --keep-going --show-trace 2>&1 | tee "$RUNNER_TEMP/nix.log"
+
+      - name: Explain failure
+        if: failure()
+        shell: bash
+        run: |
+          log="$RUNNER_TEMP/nix.log"
+          drvs=$(grep -E "error: (builder for|Cannot build)" "$log" \
+            | grep -oE "/nix/store/[^' ]+\.drv" | sort -u || true)
+
+          if [ -z "$drvs" ]; then
+            echo "No failed builder found, probably an evaluation error:"
+            grep -A40 -E "^ *error:" "$log" || tail -n 100 "$log"
+            exit 0
+          fi
+
+          for drv in $drvs; do
+            echo "::group::$drv"
+            nix log "$drv" | tail -n 100 || true
+            echo "::endgroup::"
+            echo "- \`$drv\`" >> "$GITHUB_STEP_SUMMARY"
+          done
 
   ci-gate:
     name: CI Gate

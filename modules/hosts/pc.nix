@@ -21,7 +21,7 @@
     nixos = {...}: {
       imports = [self.nixosModules."pc-hardware"];
       anvil.desktop.preferences.monitors = {
-        DP-4 = {
+        DP-2 = {
           enabled = true;
           primary = true;
           x = 0;
@@ -31,7 +31,7 @@
           refreshRate = 143.981;
         };
 
-        DP-5 = rec {
+        DP-3 = rec {
           enabled = true;
           primary = false;
           x = -width;

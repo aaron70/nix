@@ -46,8 +46,8 @@ with lib; {
         })
       ];
 
-      anvil.desktop.preferences.monitors = rec {
-        HDMI-A-1 = {
+      anvil.desktop.preferences.monitors = {
+        DP-1 = {
           enabled = true;
           primary = true;
           x = 2560;
@@ -56,9 +56,8 @@ with lib; {
           height = 1080;
           refreshRate = 143.981;
         };
-        HDMI-A-2 = HDMI-A-1;
 
-        DP-1 = {
+        HDMI-A-1 = {
           enabled = true;
           primary = false;
           x = 0;
@@ -67,8 +66,6 @@ with lib; {
           height = 1440;
           refreshRate = 74.932;
         };
-        DP-2 = DP-1;
-        DP-3 = DP-1;
 
         eDP-1 = {
           enabled = true;

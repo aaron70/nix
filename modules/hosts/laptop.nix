@@ -28,7 +28,7 @@ with lib; {
       imports = [self.nixosModules."laptop-hardware"];
       anvil.desktop.preferences.modKey = "alt";
       anvil.desktop.preferences.modKeyAlt = "super";
-      anvil.desktop.preferences.monitors = rec {
+      anvil.desktop.preferences.monitors = {
         DP-1 = {
           enabled = true;
           primary = true;
@@ -39,7 +39,7 @@ with lib; {
           refreshRate = 143.981;
         };
 
-        HDMI-A-2 = rec {
+        HDMI-A-1 = rec {
           enabled = true;
           primary = false;
           x = -width;

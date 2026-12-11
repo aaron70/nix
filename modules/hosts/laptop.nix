@@ -60,6 +60,11 @@ with lib; {
         }
 
         {
+          selectors = {
+            make = "LG Display";
+            model = "0x05E5";
+            serial = "Unknown";
+          };
           enabled = true;
           primary = false;
           x = -2560;

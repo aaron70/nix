@@ -59,11 +59,11 @@ with lib; {
           refreshRate = 74.932;
         }
 
-        rec {
+        {
           enabled = true;
           primary = false;
-          x = -HDMI-A-2.x;
-          y = -height;
+          x = -2560;
+          y = -1080;
           width = 1920;
           height = 1080;
           refreshRate = 59.977;

@@ -122,7 +122,7 @@ with lib; {
             };
           };
         }));
-        default = {};
+        default = [];
       };
 
       monitorsByPriority = mkOption {

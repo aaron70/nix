@@ -141,7 +141,7 @@ with lib; {
         box_height = 112.0
         box_width = 240.0
         cx = 960.0
-        cy = 340.0
+        cy = 370.0
         output = "${primaryMonitor}"
         placement_height = 1080.0
         placement_width = 1920.0
@@ -175,7 +175,7 @@ with lib; {
         box_height = 112.0
         box_width = 240.0
         cx = 1280.0
-        cy = 392.75
+        cy = 422.0
         output = "${secondMonitor}"
         placement_height = 1440.0
         placement_width = 2560.0
@@ -209,7 +209,7 @@ with lib; {
         box_height = 112.0
         box_width = 240.0
         cx = 640.0
-        cy = 256.0
+        cy = 286.0
         output = "${thirdMonitor}"
         placement_height = 1440.0
         placement_width = 2560.0
@@ -564,6 +564,6 @@ with lib; {
     anchor = true
     hide_when_empty = true
     pill_scale = 0.75
-    show_labels = false    
+    show_labels = false
   '';
 }

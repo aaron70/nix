@@ -28,8 +28,13 @@ with lib; {
       imports = [self.nixosModules."laptop-hardware"];
       anvil.desktop.preferences.modKey = "alt";
       anvil.desktop.preferences.modKeyAlt = "super";
-      anvil.desktop.preferences.monitors = rec {
-        DP-1 = {
+      anvil.desktop.preferences.monitors = [
+        {
+          selectors = {
+            make = "HP Inc.";
+            model = "HP X24ih";
+            serial = "1CR1281MNH";
+          };
           enabled = true;
           primary = true;
           x = 0;
@@ -37,9 +42,14 @@ with lib; {
           width = 1920;
           height = 1080;
           refreshRate = 143.981;
-        };
+        }
 
-        HDMI-A-2 = rec {
+        rec {
+          selectors = {
+            make = "ViewSonic Corporation";
+            model = "VA2715-QHD";
+            serial = "WPX232321640";
+          };
           enabled = true;
           primary = false;
           x = -width;
@@ -47,18 +57,23 @@ with lib; {
           width = 2560;
           height = 1440;
           refreshRate = 74.932;
-        };
+        }
 
-        eDP-1 = rec {
+        {
+          selectors = {
+            make = "LG Display";
+            model = "0x05E5";
+            serial = "Unknown";
+          };
           enabled = true;
           primary = false;
-          x = -HDMI-A-2.x;
-          y = -height;
+          x = -2560;
+          y = -1080;
           width = 1920;
           height = 1080;
           refreshRate = 59.977;
-        };
-      };
+        }
+      ];
 
       virtualisation.vmVariant = {
         anvil.desktop.preferences.modKey = mkForce "super";

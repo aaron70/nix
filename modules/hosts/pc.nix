@@ -20,8 +20,9 @@
     };
     nixos = {...}: {
       imports = [self.nixosModules."pc-hardware"];
-      anvil.desktop.preferences.monitors = {
-        DP-2 = {
+      anvil.desktop.preferences.monitors = [
+        {
+          selectors = { make = "HP Inc."; model = "HP X24ih"; serial = "1CR1281MNH"; };
           enabled = true;
           primary = true;
           x = 0;
@@ -29,9 +30,9 @@
           width = 1920;
           height = 1080;
           refreshRate = 143.981;
-        };
-
-        DP-3 = rec {
+        }
+        rec {
+          selectors = { make = "ViewSonic Corporation"; model = "VA2715-QHD"; serial = "WPX232321640"; };
           enabled = true;
           primary = false;
           x = -width;
@@ -39,8 +40,8 @@
           width = 2560;
           height = 1440;
           refreshRate = 74.932;
-        };
-      };
+        }
+      ];
     };
   };
 

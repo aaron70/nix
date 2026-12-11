@@ -1,22 +1,19 @@
-{lib, ...}:
+{lib, self, ...}:
 with lib; {
   flake.dotfiles.niri.default = {config, ...}: let
     terminal = getExe config.terminal;
     appLauncher = getExe config.appLauncher;
     browser = getExe config.browser;
     desktopShell = getExe config.desktopShell;
-    primaryMonitor =
-      if length config.monitorsNames > 0
-      then elemAt config.monitorsNames 0
-      else "DP-1";
-    secondMonitor =
-      if length config.monitorsNames > 1
-      then elemAt config.monitorsNames 1
-      else "DP-2";
-    monitorConfigurations = concatStringsSep "\n\n" (mapAttrsToList
-      (
-        name: monitor: let
-          mode = "${toString monitor.width}x${toString monitor.height}@${toString monitor.refreshRate}";
+    monitorName = m: "${m.selectors.make} ${m.selectors.model} ${m.selectors.serial}";
+    monitors = config.monitorsByPriority;
+    primaryMonitor = self.lib.getMonitorName monitors 0 "DP-1" monitorName;
+    secondMonitor = self.lib.getMonitorName monitors 1 primaryMonitor monitorName;
+    thirdMonitor = self.lib.getMonitorName monitors 2 secondMonitor monitorName;
+    monitorConfigurations = concatMapStringsSep "\n\n" (
+        monitor: let
+           name = monitorName monitor;
+           mode = "${toString monitor.width}x${toString monitor.height}@${toString monitor.refreshRate}";
         in ''
           output "${name}" {
             ${
@@ -40,7 +37,7 @@ with lib; {
           }
         ''
       )
-      config.monitors);
+      config.monitors;
   in ''
     spawn-at-startup "xwayland-satellite"
     spawn-at-startup "${desktopShell}"
@@ -295,16 +292,16 @@ with lib; {
       open-on-output "${primaryMonitor}"
     }
     workspace "browser" {
-      open-on-output "${primaryMonitor}"
-      // open-on-output "${primaryMonitor}" TODO: Uncomment this when the next release of niri 26.04 is release
+      open-on-output "${secondMonitor}"
+      // open-on-output "${secondMonitor}" TODO: Uncomment this when the next release of niri 26.04 is release
     }
     workspace "chat" {
-      open-on-output "${secondMonitor}"
-      // open-on-output "${secondMonitor}" TODO: Uncomment this when the next release of niri 26.04 is release
+      open-on-output "${thirdMonitor}"
+      // open-on-output "${thirdMonitor}" TODO: Uncomment this when the next release of niri 26.04 is release
     }
     workspace "multimedia" {
-      open-on-output "${secondMonitor}"
-      // open-on-output "${secondMonitor}" TODO: Uncomment this when the next release of niri 26.04 is release
+      open-on-output "${thirdMonitor}"
+      // open-on-output "${thirdMonitor}" TODO: Uncomment this when the next release of niri 26.04 is release
     }
     workspace "gaming" {
       // open-on-output "${primaryMonitor}" TODO: Uncomment this when the next release of niri 26.04 is release

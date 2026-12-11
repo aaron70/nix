@@ -1,7 +1,18 @@
-{self, ...}: {
-  flake.dotfiles.noctalia.default = {...}: let
+{
+  self,
+  lib,
+  ...
+}:
+with lib; {
+  flake.dotfiles.noctalia.default = {config, ...}: let
     wallpapersPath = "${self.dotfiles.resourcesPath}/wallpapers";
     imagessPath = "${self.dotfiles.resourcesPath}/images";
+
+    monitors = config.anvil.desktop.preferences.monitorsByPriority;
+    monitorName = m: "${m.selectors.make} - ${m.selectors.model}";
+    primaryMonitor = self.lib.getMonitorName monitors 0 "DP-1" monitorName;
+    secondMonitor = self.lib.getMonitorName monitors 1 "DP-2" monitorName;
+    thirdMonitor = self.lib.getMonitorName monitors 2 "eDP-1" monitorName;  
   in ''
     [audio]
     enable_sounds = true
@@ -98,15 +109,13 @@
 
     [desktop_widgets]
     schema_version = 2
-    widget_order = [
-        "desktop-widget-0000000000000003",
-        "desktop-widget-0000000000000004",
-        "desktop-widget-0000000000000005",
-        "desktop-widget-0000000000000006",
-        "desktop-widget-0000000000000007",
-        "desktop-widget-0000000000000008",
-        "desktop-widget-0000000000000009",
-        "desktop-widget-000000000000000a"
+    widget_order = [ 
+      "desktop-widget-0000000000001001",
+      "desktop-widget-0000000000001002",
+      "desktop-widget-0000000000002001",
+      "desktop-widget-0000000000002002",
+      "desktop-widget-0000000000003001",
+      "desktop-widget-0000000000003002"
     ]
 
         [desktop_widgets.grid]
@@ -114,143 +123,110 @@
         major_interval = 4
         visible = true
 
-        [desktop_widgets.widget.desktop-widget-0000000000000003]
-        box_height = 0.0
-        box_width = 0.0
-        cx = 1280.0
-        cy = 373.5
-        output = "HDMI-A-1"
-        placement_height = 1440.0
-        placement_width = 2560.0
-        rotation = 0.0
-        type = "clock"
-
-            [desktop_widgets.widget.desktop-widget-0000000000000003.settings]
-            background = false
-            shadow = false
-
-        [desktop_widgets.widget.desktop-widget-0000000000000004]
+        [desktop_widgets.widget.desktop-widget-0000000000001001]
         box_height = 0.0
         box_width = 0.0
         cx = 960.0
-        cy = 252.0
-        output = "DP-2"
+        cy = 245.75
+        output = "${primaryMonitor}"
         placement_height = 1080.0
         placement_width = 1920.0
         rotation = 0.0
         type = "clock"
 
-            [desktop_widgets.widget.desktop-widget-0000000000000004.settings]
-            background = false
-            shadow = false
-
-        [desktop_widgets.widget.desktop-widget-0000000000000005]
-        box_height = 0.0
-        box_width = 0.0
-        cx = 944.0
-        cy = 402.0
-        output = "DP-2"
-        placement_height = 1080.0
-        placement_width = 1920.0
-        rotation = 0.0
-        type = "media_player"
-
-            [desktop_widgets.widget.desktop-widget-0000000000000005.settings]
-            album_art_background = true
-            album_art_blur = 4
-            audio_visualizer = true
-            background = true
-            background_opacity = 0.0
-            hide_when_no_media = true
-            shadow = false
-
-        [desktop_widgets.widget.desktop-widget-0000000000000006]
-        box_height = 0.0
-        box_width = 0.0
-        cx = 1280.0
-        cy = 528.0
-        output = "HDMI-A-1"
-        placement_height = 1440.0
-        placement_width = 2560.0
-        rotation = 0.0
-        type = "media_player"
-
-            [desktop_widgets.widget.desktop-widget-0000000000000006.settings]
-            album_art_background = true
-            album_art_blur = 4
-            audio_visualizer = true
-            background = true
-            background_opacity = 0.0
-            hide_when_no_media = true
-            shadow = false
-
-        [desktop_widgets.widget.desktop-widget-0000000000000007]
-        box_height = 0.0
-        box_width = 0.0
-        cx = 960.0
-        cy = 252.25
-        output = "DP-4"
-        placement_height = 1080.0
-        placement_width = 1920.0
-        rotation = 0.0
-        type = "clock"
-
-            [desktop_widgets.widget.desktop-widget-0000000000000007.settings]
-            background = false
-            center_text = true
-            shadow = true
-
-        [desktop_widgets.widget.desktop-widget-0000000000000008]
-        box_height = 0.0
-        box_width = 0.0
-        cx = 1280.0
-        cy = 304.25
-        output = "HDMI-A-2"
-        placement_height = 1440.0
-        placement_width = 2560.0
-        rotation = 0.0
-        type = "clock"
-
-            [desktop_widgets.widget.desktop-widget-0000000000000008.settings]
+            [desktop_widgets.widget.desktop-widget-0000000000001001.settings]
             background = false
 
-        [desktop_widgets.widget.desktop-widget-0000000000000009]
-        box_height = 128.0
-        box_width = 256.0
-        cx = 1280.0
-        cy = 432.0
-        output = "HDMI-A-2"
-        placement_height = 1440.0
-        placement_width = 2560.0
-        rotation = 0.0
-        type = "media_player"
-
-            [desktop_widgets.widget.desktop-widget-0000000000000009.settings]
-            album_art_background = true
-            album_art_blur = 0
-            audio_visualizer = true
-            background_opacity = 0.0
-            hide_when_no_media = true
-            shadow = false
-
-        [desktop_widgets.widget.desktop-widget-000000000000000a]
+        [desktop_widgets.widget.desktop-widget-0000000000001002]
         box_height = 112.0
-        box_width = 224.0
+        box_width = 240.0
         cx = 960.0
-        cy = 364.0
-        output = "DP-4"
+        cy = 340.0
+        output = "${primaryMonitor}"
         placement_height = 1080.0
         placement_width = 1920.0
         rotation = 0.0
         type = "media_player"
 
-            [desktop_widgets.widget.desktop-widget-000000000000000a.settings]
+            [desktop_widgets.widget.desktop-widget-0000000000001002.settings]
             album_art_background = true
             album_art_blur = 0
             audio_visualizer = true
-            background = true
             background_opacity = 0.0
             hide_when_no_media = true
+            layout = "horizontal"
+            shadow = false
+
+
+        [desktop_widgets.widget.desktop-widget-0000000000002001]
+        box_height = 0.0
+        box_width = 0.0
+        cx = 1280.0
+        cy = 297.75
+        output = "${secondMonitor}"
+        placement_height = 1440.0
+        placement_width = 2560.0
+        rotation = 0.0
+        type = "clock"
+
+            [desktop_widgets.widget.desktop-widget-0000000000002001.settings]
+            background = false
+
+
+        [desktop_widgets.widget.desktop-widget-0000000000002002]
+        box_height = 112.0
+        box_width = 240.0
+        cx = 1280.0
+        cy = 392.75
+        output = "${secondMonitor}"
+        placement_height = 1440.0
+        placement_width = 2560.0
+        rotation = 0.0
+        type = "media_player"
+
+            [desktop_widgets.widget.desktop-widget-0000000000002002.settings]
+            album_art_background = true
+            album_art_blur = 0
+            audio_visualizer = true
+            background_opacity = 0.0
+            hide_when_no_media = true
+            layout = "horizontal"
+            shadow = false
+
+
+        [desktop_widgets.widget.desktop-widget-0000000000003001]
+        box_height = 0.0
+        box_width = 0.0
+        cx = 1280.0
+        cy = 297.75
+        output = "${thirdMonitor}"
+        placement_height = 1440.0
+        placement_width = 2560.0
+        rotation = 0.0
+        type = "clock"
+
+            [desktop_widgets.widget.desktop-widget-0000000000003001.settings]
+            background = false
+
+
+        [desktop_widgets.widget.desktop-widget-0000000000003002]
+        box_height = 112.0
+        box_width = 240.0
+        cx = 1280.0
+        cy = 392.75
+        output = "${thirdMonitor}"
+        placement_height = 1440.0
+        placement_width = 2560.0
+        rotation = 0.0
+        type = "media_player"
+
+            [desktop_widgets.widget.desktop-widget-0000000000003002.settings]
+            album_art_background = true
+            album_art_blur = 0
+            audio_visualizer = true
+            background_opacity = 0.0
+            hide_when_no_media = true
+            layout = "horizontal"
             shadow = false
 
     [dock]
@@ -301,20 +277,9 @@
     enabled = true
     schema_version = 2
     widget_order = [
-        "lockscreen-login-box@DP-2",
-        "lockscreen-login-box@WL-1",
-        "lockscreen-login-box@DP-4",
-        "lockscreen-login-box@eDP-1",
-        "lockscreen-login-box@HDMI-A-2",
-        "lockscreen-login-box@DP-3",
-        "lockscreen-login-box@HDMI-A-1",
-        "lockscreen-login-box@DP-1",
-        "lockscreen-login-box@winit",
-        "lockscreen-login-box@eDP-1",
-        "lockscreen-widget-0000000000000006",
-        "lockscreen-widget-0000000000000003",
-        "lockscreen-widget-0000000000000007",
-        "lockscreen-widget-0000000000000008"
+        "lockscreen-login-box@${primaryMonitor}",
+        "lockscreen-login-box@${secondMonitor}",
+        "lockscreen-login-box@${thirdMonitor}",
     ]
 
         [lockscreen_widgets.grid]
@@ -322,47 +287,18 @@
         major_interval = 4
         visible = true
 
-        [lockscreen_widgets.widget."lockscreen-login-box@DP-1"]
-        box_height = 70.0
-        box_width = 400.0
+        [lockscreen_widgets.widget."lockscreen-login-box@${primaryMonitor}"]
+        box_height = 196.0
+        box_width = 810.0
         cx = 960.0
-        cy = 961.0
-        output = "DP-1"
-        placement_height = 0.0
-        placement_width = 0.0
-        rotation = 0.0
-        type = "login_box"
-
-            [lockscreen_widgets.widget."lockscreen-login-box@DP-1".settings]
-            background_color = "surface_container"
-            background_opacity = 0.88
-            background_radius = 12.0
-            center_password_text = false
-            input_opacity = 1.0
-            input_radius = 6.0
-            layout = "regular"
-            show_caps_lock = true
-            show_keyboard_layout = true
-            show_login_button = true
-            show_media = true
-            show_media_controls = true
-            show_password_reveal = true
-            show_session_buttons = true
-            show_unlock_hint = true
-            show_weather = true
-
-        [lockscreen_widgets.widget."lockscreen-login-box@DP-2"]
-        box_height = 70.0
-        box_width = 400.0
-        cx = 1280.0
-        cy = 1321.0
+        cy = 898.0
         output = "DP-2"
         placement_height = 1080.0
         placement_width = 1920.0
         rotation = 0.0
         type = "login_box"
 
-            [lockscreen_widgets.widget."lockscreen-login-box@DP-2".settings]
+            [lockscreen_widgets.widget."lockscreen-login-box@${primaryMonitor}".settings]
             background_color = "surface_container"
             background_opacity = 0.88
             background_radius = 12.0
@@ -380,76 +316,18 @@
             show_unlock_hint = true
             show_weather = true
 
-        [lockscreen_widgets.widget."lockscreen-login-box@DP-3"]
-        box_height = 70.0
-        box_width = 400.0
-        cx = 960.0
-        cy = 961.0
-        output = "DP-3"
-        placement_height = 0.0
-        placement_width = 0.0
-        rotation = 0.0
-        type = "login_box"
-
-            [lockscreen_widgets.widget."lockscreen-login-box@DP-3".settings]
-            background_color = "surface_container"
-            background_opacity = 0.88
-            background_radius = 12.0
-            center_password_text = false
-            input_opacity = 1.0
-            input_radius = 6.0
-            layout = "regular"
-            show_caps_lock = true
-            show_keyboard_layout = true
-            show_login_button = true
-            show_media = true
-            show_media_controls = true
-            show_password_reveal = true
-            show_session_buttons = true
-            show_unlock_hint = true
-            show_weather = true
-
-        [lockscreen_widgets.widget."lockscreen-login-box@DP-4"]
+        [lockscreen_widgets.widget."lockscreen-login-box@${secondMonitor}"]
         box_height = 196.0
-        box_width = 720.0
-        cx = 960.0
-        cy = 961.0
-        output = "DP-4"
-        placement_height = 0.0
-        placement_width = 0.0
-        rotation = 0.0
-        type = "login_box"
-
-            [lockscreen_widgets.widget."lockscreen-login-box@DP-4".settings]
-            background_color = "surface_container"
-            background_opacity = 0.88
-            background_radius = 12.0
-            center_password_text = false
-            input_opacity = 1.0
-            input_radius = 6.0
-            layout = "regular"
-            show_caps_lock = true
-            show_keyboard_layout = true
-            show_login_button = true
-            show_media = true
-            show_media_controls = true
-            show_password_reveal = true
-            show_session_buttons = true
-            show_unlock_hint = true
-            show_weather = true
-
-        [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1"]
-        box_height = 70.0
-        box_width = 400.0
+        box_width = 810.0
         cx = 1280.0
-        cy = 1321.0
-        output = "HDMI-A-1"
+        cy = 1258.0
+        output = "DP-3"
         placement_height = 1440.0
         placement_width = 2560.0
         rotation = 0.0
         type = "login_box"
 
-            [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1".settings]
+            [lockscreen_widgets.widget."lockscreen-login-box@${secondMonitor}".settings]
             background_color = "surface_container"
             background_opacity = 0.88
             background_radius = 12.0
@@ -467,47 +345,18 @@
             show_unlock_hint = true
             show_weather = true
 
-        [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-2"]
-        box_height = 196.0
-        box_width = 720.0
-        cx = 960.0
-        cy = 961.0
-        output = "HDMI-A-2"
-        placement_height = 0.0
-        placement_width = 0.0
-        rotation = 0.0
-        type = "login_box"
-
-            [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-2".settings]
-            background_color = "surface_container"
-            background_opacity = 0.88
-            background_radius = 12.0
-            center_password_text = false
-            input_opacity = 1.0
-            input_radius = 6.0
-            layout = "regular"
-            show_caps_lock = true
-            show_keyboard_layout = true
-            show_login_button = true
-            show_media = true
-            show_media_controls = true
-            show_password_reveal = true
-            show_session_buttons = true
-            show_unlock_hint = true
-            show_weather = true
-
-        [lockscreen_widgets.widget."lockscreen-login-box@WL-1"]
+        [lockscreen_widgets.widget."lockscreen-login-box@${thirdMonitor}"]
         box_height = 196.0
         box_width = 810.0
-        cx = 938.0
-        cy = 850.0
-        output = "WL-1"
-        placement_height = 1032.0
-        placement_width = 1876.0
+        cx = 960.0
+        cy = 898.0
+        output = "DP-4"
+        placement_height = 1080.0
+        placement_width = 1920.0
         rotation = 0.0
         type = "login_box"
 
-            [lockscreen_widgets.widget."lockscreen-login-box@WL-1".settings]
+            [lockscreen_widgets.widget."lockscreen-login-box@${thirdMonitor}".settings]
             background_color = "surface_container"
             background_opacity = 0.88
             background_radius = 12.0
@@ -524,173 +373,6 @@
             show_session_buttons = true
             show_unlock_hint = true
             show_weather = true
-
-        [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
-        box_height = 70.0
-        box_width = 400.0
-        cx = 960.0
-        cy = 953.0
-        output = "eDP-1"
-        placement_height = 1080.0
-        placement_width = 1920.0
-        rotation = 0.0
-        type = "login_box"
-
-            [lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
-            background_color = "surface_container"
-            background_opacity = 0.88
-            background_radius = 12.0
-            center_password_text = false
-            input_opacity = 1.0
-            input_radius = 6.0
-            layout = "compact"
-            show_caps_lock = true
-            show_keyboard_layout = true
-            show_login_button = true
-            show_media = true
-            show_media_controls = true
-            show_password_reveal = true
-            show_session_buttons = true
-            show_unlock_hint = true
-            show_weather = true
-
-        [lockscreen_widgets.widget."lockscreen-login-box@winit"]
-        box_height = 196.0
-        box_width = 720.0
-        cx = 682.981201171875
-        cy = 1028.0
-        output = "winit"
-        placement_height = 1028.0
-        placement_width = 1876.0
-        rotation = 0.0
-        type = "login_box"
-
-            [lockscreen_widgets.widget."lockscreen-login-box@winit".settings]
-            background_color = "surface_container"
-            background_opacity = 0.88
-            background_radius = 12.0
-            center_password_text = false
-            input_opacity = 1.0
-            input_radius = 6.0
-            layout = "regular"
-            show_caps_lock = true
-            show_keyboard_layout = true
-            show_login_button = true
-            show_media = true
-            show_media_controls = true
-            show_password_reveal = true
-            show_session_buttons = true
-            show_unlock_hint = true
-            show_weather = true
-
-        [lockscreen_widgets.widget.lockscreen-widget-0000000000000001]
-        box_height = 0.0
-        box_width = 0.0
-        cx = 960.0
-        cy = 156.0
-        output = "DP-3"
-        rotation = 0.0
-        type = "clock"
-
-            [lockscreen_widgets.widget.lockscreen-widget-0000000000000001.settings]
-            background = false
-            center_text = true
-            shadow = false
-
-        [lockscreen_widgets.widget.lockscreen-widget-0000000000000002]
-        box_height = 0.0
-        box_width = 0.0
-        cx = 960.0
-        cy = 802.0
-        output = "DP-3"
-        rotation = 0.0
-        type = "media_player"
-
-            [lockscreen_widgets.widget.lockscreen-widget-0000000000000002.settings]
-            background = false
-            hide_when_no_media = true
-            shadow = false
-
-        [lockscreen_widgets.widget.lockscreen-widget-0000000000000003]
-        box_height = 128.0
-        box_width = 416.0
-        cx = 960.0
-        cy = 796.0
-        output = "eDP-1"
-        placement_height = 0.0
-        placement_width = 0.0
-        rotation = 0.0
-        type = "media_player"
-
-            [lockscreen_widgets.widget.lockscreen-widget-0000000000000003.settings]
-            background = false
-            background_opacity = 0.78000000000000003
-            color = "on_surface"
-            hide_when_no_media = true
-            layout = "horizontal"
-            shadow = false
-
-        [lockscreen_widgets.widget.lockscreen-widget-0000000000000004]
-        box_height = 0.0
-        box_width = 0.0
-        cx = 640.0
-        cy = 538.0
-        output = "eDP-1"
-        rotation = 0.0
-        type = "media_player"
-
-            [lockscreen_widgets.widget.lockscreen-widget-0000000000000004.settings]
-            background = false
-            hide_when_no_media = true
-            shadow = false
-
-        [lockscreen_widgets.widget.lockscreen-widget-0000000000000006]
-        box_height = 0.0
-        box_width = 0.0
-        cx = 960.0
-        cy = 188.0
-        output = "eDP-1"
-        placement_height = 1080.0
-        placement_width = 1920.0
-        rotation = 0.0
-        type = "clock"
-
-            [lockscreen_widgets.widget.lockscreen-widget-0000000000000006.settings]
-            background = false
-            center_text = true
-            clock_style = "digital"
-            shadow = false
-
-        [lockscreen_widgets.widget.lockscreen-widget-0000000000000007]
-        box_height = 0.0
-        box_width = 0.0
-        cx = 960.0
-        cy = 172.5
-        output = "DP-1"
-        placement_height = 0.0
-        placement_width = 0.0
-        rotation = 0.0
-        type = "clock"
-
-            [lockscreen_widgets.widget.lockscreen-widget-0000000000000007.settings]
-            background = false
-            shadow = false
-
-        [lockscreen_widgets.widget.lockscreen-widget-0000000000000008]
-        box_height = 0.0
-        box_width = 0.0
-        cx = 960.0
-        cy = 812.0
-        output = "DP-1"
-        placement_height = 0.0
-        placement_width = 0.0
-        rotation = 0.0
-        type = "media_player"
-
-            [lockscreen_widgets.widget.lockscreen-widget-0000000000000008.settings]
-            background = false
-            hide_when_no_media = true
-            shadow = false
 
     [nightlight]
     enabled = true
@@ -837,26 +519,18 @@
         [wallpaper.last]
         path = "${wallpapersPath}/wallhaven.jpg"
 
-        [wallpaper.monitors.DP-1]
+        [wallpaper.monitors."${primaryMonitor}"]
         path = "${wallpapersPath}/wallhaven.jpg"
 
-        [wallpaper.monitors.DP-2]
+        ${optionalString (primaryMonitor != secondMonitor) ''
+        [wallpaper.monitors."${secondMonitor}"]
         path = "${wallpapersPath}/wallhaven-m3lz2y.jpg"
+        ''}
 
-        [wallpaper.monitors.DP-4]
+        ${optionalString (secondMonitor != thirdMonitor) ''
+        [wallpaper.monitors."${thirdMonitor}"]
         path = "${wallpapersPath}/wallhaven.jpg"
-
-        [wallpaper.monitors.HDMI-A-1]
-        path = "${wallpapersPath}/wallhaven.jpg"
-
-        [wallpaper.monitors.HDMI-A-2]
-        path = "${wallpapersPath}/wallhaven.jpg"
-
-        [wallpaper.monitors.eDP-1]
-        path = "${wallpapersPath}/wallhaven.jpg"
-
-        [wallpaper.monitors.winit]
-        path = "${wallpapersPath}/clouds.jpg"
+        ''}
 
     [widget.brightness]
     show_label = false
@@ -894,6 +568,6 @@
     anchor = true
     hide_when_empty = true
     pill_scale = 0.75
-    show_labels = false
+    show_labels = false  
   '';
 }

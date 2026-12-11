@@ -53,20 +53,41 @@ with lib; {
         };
       };
 
-      monitorsNames = mkOption {
-        type = types.listOf types.str;
-        description = "Monitor names ordered by priority. Defaults to the enabled monitors, primary first.";
-        default = let
-          enabled = filterAttrs (_: m: m.enabled) config.monitors;
-          byPrimary = partition (name: enabled.${name}.primary) (attrNames enabled);
-        in
-          byPrimary.right ++ byPrimary.wrong;
-        defaultText = literalExpression "enabled monitor names, primary first";
-      };
-
       monitors = mkOption {
-        type = types.attrsOf (types.submodule {
+        type = types.listOf (types.submodule ({config, ...}: let
+          selector = config.selector;
+          _ =
+            if selector.output == null && selector.make == null && selector.model == null && selector.serial == null
+            then throw "Error in monitor configuration, all selectors are null, you must set at least one selector"
+            else null;
+        in {
           options = {
+            selectors = {
+              output = mkOption {
+                type = types.nullOr types.str;
+                default = null;
+                description = "The output the monitor is connected to.";
+                example = "DP-1";
+              };
+              make = mkOption {
+                type = types.nullOr types.str;
+                default = null;
+                description = "The monitor manufacturer.";
+                example = "HP Inc.";
+              };
+              model = mkOption {
+                type = types.nullOr types.str;
+                default = null;
+                description = "The monitor model.";
+                example = "HP X24ih";
+              };
+              serial = mkOption {
+                type = types.nullOr types.str;
+                default = null;
+                description = "The monitor serial number.";
+                example = "1CR1281MNH";
+              };
+            };
             primary = mkOption {
               type = types.bool;
               default = false;
@@ -100,8 +121,18 @@ with lib; {
               default = true;
             };
           };
-        });
+        }));
         default = {};
+      };
+
+      monitorsByPriority = mkOption {
+        type = types.listOf types.unspecified;
+        description = "Enabled monitors, primary first.";
+        default = let
+          byPrimary = partition (m: m.primary) (filter (m: m.enabled) config.monitors);
+        in
+          byPrimary.right ++ byPrimary.wrong;
+        defaultText = literalExpression "enabled monitors, primary first";
       };
     };
   };

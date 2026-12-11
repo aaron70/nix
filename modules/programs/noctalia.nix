@@ -25,7 +25,7 @@
     };
     home = {config, ...}: {
       # TODO: Look if this configuration can be applied trough the wrapper using Noctalia v5
-      xdg.configFile."noctalia/config.toml".text = self.dotfiles.noctalia.default { inherit config; };
+      xdg.configFile."noctalia/config.toml".text = self.dotfiles.noctalia.default {inherit config;};
     };
   };
 

@@ -1,4 +1,8 @@
-{lib, self, ...}:
+{
+  lib,
+  self,
+  ...
+}:
 with lib; {
   flake.dotfiles.niri.default = {config, ...}: let
     terminal = getExe config.terminal;
@@ -10,10 +14,11 @@ with lib; {
     primaryMonitor = self.lib.getMonitorName monitors 0 "DP-1" monitorName;
     secondMonitor = self.lib.getMonitorName monitors 1 primaryMonitor monitorName;
     thirdMonitor = self.lib.getMonitorName monitors 2 secondMonitor monitorName;
-    monitorConfigurations = concatMapStringsSep "\n\n" (
+    monitorConfigurations =
+      concatMapStringsSep "\n\n" (
         monitor: let
-           name = monitorName monitor;
-           mode = "${toString monitor.width}x${toString monitor.height}@${toString monitor.refreshRate}";
+          name = monitorName monitor;
+          mode = "${toString monitor.width}x${toString monitor.height}@${toString monitor.refreshRate}";
         in ''
           output "${name}" {
             ${

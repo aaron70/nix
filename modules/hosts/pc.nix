@@ -22,7 +22,11 @@
       imports = [self.nixosModules."pc-hardware"];
       anvil.desktop.preferences.monitors = [
         {
-          selectors = { make = "HP Inc."; model = "HP X24ih"; serial = "1CR1281MNH"; };
+          selectors = {
+            make = "HP Inc.";
+            model = "HP X24ih";
+            serial = "1CR1281MNH";
+          };
           enabled = true;
           primary = true;
           x = 0;
@@ -32,7 +36,11 @@
           refreshRate = 143.981;
         }
         rec {
-          selectors = { make = "ViewSonic Corporation"; model = "VA2715-QHD"; serial = "WPX232321640"; };
+          selectors = {
+            make = "ViewSonic Corporation";
+            model = "VA2715-QHD";
+            serial = "WPX232321640";
+          };
           enabled = true;
           primary = false;
           x = -width;

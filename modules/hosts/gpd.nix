@@ -48,7 +48,11 @@ with lib; {
 
       anvil.desktop.preferences.monitors = [
         {
-          selectors = { make = "HP Inc."; model = "HP X24ih"; serial = "1CR1281MNH"; };
+          selectors = {
+            make = "HP Inc.";
+            model = "HP X24ih";
+            serial = "1CR1281MNH";
+          };
           enabled = true;
           primary = true;
           x = 2560;
@@ -59,7 +63,11 @@ with lib; {
         }
 
         {
-          selectors = { make = "ViewSonic Corporation"; model = "VA2715-QHD"; serial = "WPX232321640"; };
+          selectors = {
+            make = "ViewSonic Corporation";
+            model = "VA2715-QHD";
+            serial = "WPX232321640";
+          };
           enabled = true;
           primary = false;
           x = 0;
@@ -70,7 +78,11 @@ with lib; {
         }
 
         {
-          selectors = { make = "Japan Display Inc."; model = "GPD1001H"; serial = "0x00000001"; };
+          selectors = {
+            make = "Japan Display Inc.";
+            model = "GPD1001H";
+            serial = "0x00000001";
+          };
           enabled = true;
           primary = false;
           x = 629;

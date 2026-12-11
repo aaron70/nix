@@ -12,7 +12,7 @@ with lib; {
     monitorName = m: "${m.selectors.make} - ${m.selectors.model}";
     primaryMonitor = self.lib.getMonitorName monitors 0 "DP-1" monitorName;
     secondMonitor = self.lib.getMonitorName monitors 1 "DP-2" monitorName;
-    thirdMonitor = self.lib.getMonitorName monitors 2 "eDP-1" monitorName;  
+    thirdMonitor = self.lib.getMonitorName monitors 2 "eDP-1" monitorName;
   in ''
     [audio]
     enable_sounds = true
@@ -157,7 +157,6 @@ with lib; {
             layout = "horizontal"
             shadow = false
 
-
         [desktop_widgets.widget.desktop-widget-0000000000002001]
         box_height = 0.0
         box_width = 0.0
@@ -171,7 +170,6 @@ with lib; {
 
             [desktop_widgets.widget.desktop-widget-0000000000002001.settings]
             background = false
-
 
         [desktop_widgets.widget.desktop-widget-0000000000002002]
         box_height = 112.0
@@ -193,12 +191,11 @@ with lib; {
             layout = "horizontal"
             shadow = false
 
-
         [desktop_widgets.widget.desktop-widget-0000000000003001]
         box_height = 0.0
         box_width = 0.0
-        cx = 1280.0
-        cy = 297.75
+        cx = 640.0
+        cy = 165.0
         output = "${thirdMonitor}"
         placement_height = 1440.0
         placement_width = 2560.0
@@ -208,12 +205,11 @@ with lib; {
             [desktop_widgets.widget.desktop-widget-0000000000003001.settings]
             background = false
 
-
         [desktop_widgets.widget.desktop-widget-0000000000003002]
         box_height = 112.0
         box_width = 240.0
-        cx = 1280.0
-        cy = 392.75
+        cx = 640.0
+        cy = 256.0
         output = "${thirdMonitor}"
         placement_height = 1440.0
         placement_width = 2560.0
@@ -523,14 +519,14 @@ with lib; {
         path = "${wallpapersPath}/wallhaven.jpg"
 
         ${optionalString (primaryMonitor != secondMonitor) ''
-        [wallpaper.monitors."${secondMonitor}"]
-        path = "${wallpapersPath}/wallhaven-m3lz2y.jpg"
-        ''}
+      [wallpaper.monitors."${secondMonitor}"]
+      path = "${wallpapersPath}/wallhaven-m3lz2y.jpg"
+    ''}
 
-        ${optionalString (secondMonitor != thirdMonitor) ''
-        [wallpaper.monitors."${thirdMonitor}"]
-        path = "${wallpapersPath}/wallhaven.jpg"
-        ''}
+      ${optionalString (secondMonitor != thirdMonitor) ''
+      [wallpaper.monitors."${thirdMonitor}"]
+      path = "${wallpapersPath}/wallhaven.jpg"
+    ''}
 
     [widget.brightness]
     show_label = false
@@ -568,6 +564,6 @@ with lib; {
     anchor = true
     hide_when_empty = true
     pill_scale = 0.75
-    show_labels = false  
+    show_labels = false    
   '';
 }

@@ -46,8 +46,13 @@ with lib; {
         })
       ];
 
-      anvil.desktop.preferences.monitors = rec {
-        HDMI-A-1 = {
+      anvil.desktop.preferences.monitors = [
+        {
+          selectors = {
+            make = "HP Inc.";
+            model = "HP X24ih";
+            serial = "1CR1281MNH";
+          };
           enabled = true;
           primary = true;
           x = 2560;
@@ -55,10 +60,14 @@ with lib; {
           width = 1920;
           height = 1080;
           refreshRate = 143.981;
-        };
-        HDMI-A-2 = HDMI-A-1;
+        }
 
-        DP-1 = {
+        {
+          selectors = {
+            make = "ViewSonic Corporation";
+            model = "VA2715-QHD";
+            serial = "WPX232321640";
+          };
           enabled = true;
           primary = false;
           x = 0;
@@ -66,11 +75,14 @@ with lib; {
           width = 2560;
           height = 1440;
           refreshRate = 74.932;
-        };
-        DP-2 = DP-1;
-        DP-3 = DP-1;
+        }
 
-        eDP-1 = {
+        {
+          selectors = {
+            make = "Japan Display Inc.";
+            model = "GPD1001H";
+            serial = "0x00000001";
+          };
           enabled = true;
           primary = false;
           x = 629;
@@ -79,8 +91,8 @@ with lib; {
           height = 1600;
           refreshRate = 60.009;
           scale = 2.0;
-        };
-      };
+        }
+      ];
     };
   };
 
